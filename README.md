@@ -38,6 +38,7 @@ Each person signs in with Google and gets a private account. The app runs free o
 | To-do | A task list that DOOMBOT and its Doombots can read and update |
 | Memory and settings | Facts you choose to keep, custom instructions, time zone and home city |
 | Install | Add it to your phone or desktop as an app |
+| Agent skill | Use DOOMBOT from Claude Code or another agent with a personal API key |
 
 ## Screenshots
 
@@ -100,6 +101,21 @@ Render's free plan sleeps after 15 minutes without visitors and wipes its disk. 
    - `https://YOUR-ADDRESS/api/google/callback`
 
 Sending email needs one more permission. If you connected Google before this feature existed, open **Connections** and connect Google again.
+
+## Use DOOMBOT from Claude Code
+
+The [DOOMBOT skill](skills/doombot/SKILL.md) lets Claude Code, or another agent that reads skills, use your briefing, to-dos, chat and Doombots.
+
+1. In DOOMBOT, open **Settings → API keys** and create a key. Copy it, because DOOMBOT shows it only once.
+2. Copy the `skills/doombot` folder into `~/.claude/skills/`.
+3. Set two environment values where your agent runs:
+
+```bash
+export DOOMBOT_URL="https://YOUR-ADDRESS"
+export DOOMBOT_API_KEY="doom_..."
+```
+
+A key cannot change settings, approve actions, export data or delete the account. Actions that need approval still wait for you in DOOMBOT. Delete a key in Settings to stop it at once.
 
 ## Safety and privacy
 

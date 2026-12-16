@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { acceptsApiKey, readBearerKey } from "@/lib/auth/api-key-paths";
 import { readSessionToken, sessionCookieName } from "@/lib/auth/session";
 
 const publicPaths = ["/login", "/privacy", "/terms", "/api/health", "/robots.txt", "/api/auth/logout", "/api/auth/guest", "/api/cron", "/manifest.webmanifest", "/sw.js", "/icon.svg", "/icon-512.png", "/apple-icon.png"];
@@ -37,6 +38,9 @@ export async function proxy(request: NextRequest) {
     return NextResponse.json({ error: "Cross-site requests are not allowed." }, { status: 403 });
   }
   if (isPublic(pathname)) {
+    return NextResponse.next();
+  }
+  if (readBearerKey(request.headers.get("authorization")) !== null && acceptsApiKey(pathname)) {
     return NextResponse.next();
   }
   const claims = await readSessionToken(request.cookies.get(sessionCookieName)?.value);

@@ -3,14 +3,14 @@ import { findBriefing, generateBriefing } from "@/lib/briefing/generate";
 import { AgentError } from "@/lib/errors";
 import { getBriefingTopics } from "@/lib/settings";
 import { currentDay } from "@/lib/time";
-import { withUser } from "@/lib/auth/route";
+import { withUserOrApiKey } from "@/lib/auth/route";
 
-export const GET = withUser(async () => {
+export const GET = withUserOrApiKey(async () => {
   const [briefing, topics] = await Promise.all([findBriefing(currentDay()), getBriefingTopics()]);
   return NextResponse.json({ briefing, topics });
 });
 
-export const POST = withUser(async () => {
+export const POST = withUserOrApiKey(async () => {
   try {
     const briefing = await generateBriefing();
     return NextResponse.json({ briefing });

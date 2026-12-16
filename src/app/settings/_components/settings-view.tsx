@@ -12,6 +12,7 @@ import { SkillsSection } from "@/app/settings/_components/skills-section";
 import { CheckinsSection } from "@/app/settings/_components/checkins-section";
 import { SetupSection } from "@/app/settings/_components/setup-section";
 import { ToolPoliciesSection } from "@/app/settings/_components/tool-policies-section";
+import { ApiKeysSection } from "@/app/settings/_components/api-keys-section";
 
 interface Memory {
   id: number;
@@ -186,6 +187,8 @@ export function SettingsView() {
       <CheckinsSection />
 
       <ToolPoliciesSection />
+
+      <ApiKeysSection />
 
       <section className="flex flex-col gap-3 rounded-2xl border border-line bg-panel p-5">
         <h2 className="font-display text-lg font-semibold">What DOOMBOT remembers about you</h2>

@@ -29,9 +29,10 @@ const userTables = [
   "mail_watch",
   "rate_limits",
   "message_feedback",
+  "api_keys",
 ];
 
-const credentialTables = ["google_tokens", "app_connections", "rate_limits"];
+const credentialTables = ["google_tokens", "app_connections", "rate_limits", "api_keys"];
 
 export async function exportAccountData(): Promise<Record<string, unknown[]>> {
   const userId = currentUserId();

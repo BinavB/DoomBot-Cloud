@@ -3,9 +3,9 @@ import { botAllowedToolInfos } from "@/lib/agent/tools";
 import { createBot, getAllBotActivity, listBots } from "@/lib/bots/store";
 import { normalizeBotInput } from "@/lib/bots/validate";
 import { AgentError } from "@/lib/errors";
-import { withUser } from "@/lib/auth/route";
+import { withUser, withUserOrApiKey } from "@/lib/auth/route";
 
-export const GET = withUser(async () => {
+export const GET = withUserOrApiKey(async () => {
   const [bots, activity] = await Promise.all([listBots(), getAllBotActivity()]);
   const idle = { running: 0, total: 0, failed: 0, lastStatus: null, lastAt: null };
   return NextResponse.json({ bots: bots.map((bot) => ({ ...bot, activity: activity.get(bot.id) ?? idle })) });

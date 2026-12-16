@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { loadMessages, runAgent, savePartialReply } from "@/lib/agent/run";
 import { currentUserId } from "@/lib/auth/context";
-import { withUser } from "@/lib/auth/route";
+import { withUserOrApiKey } from "@/lib/auth/route";
 import { ownsConversation } from "@/lib/conversations";
 import { AgentError } from "@/lib/errors";
 import { isPdfDataUrl, readPdfText } from "@/lib/pdf";
@@ -18,7 +18,7 @@ function isConversationId(value: unknown): value is string {
   return typeof value === "string" && conversationIdPattern.test(value);
 }
 
-export const GET = withUser(async (request: Request) => {
+export const GET = withUserOrApiKey(async (request: Request) => {
   const conversationId = new URL(request.url).searchParams.get("conversation");
   if (!isConversationId(conversationId) || !(await ownsConversation(conversationId))) {
     return NextResponse.json({ error: "That chat does not exist." }, { status: 404 });
@@ -30,7 +30,7 @@ function sseEvent(payload: unknown): Uint8Array {
   return new TextEncoder().encode(`data: ${JSON.stringify(payload)}\n\n`);
 }
 
-export const POST = withUser(async (request: Request) => {
+export const POST = withUserOrApiKey(async (request: Request) => {
   const userId = currentUserId();
   if (!(await takeChatSlot(userId))) {
     return NextResponse.json({ error: "You are sending messages too fast. Wait a minute and try again." }, { status: 429 });
