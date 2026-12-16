@@ -11,7 +11,7 @@ DOOMBOT is a personal AI agent at a web address the user controls. This skill ca
 
 The user needs two values in the environment:
 
-- `DOOMBOT_URL`: the address of their DOOMBOT, such as `https://doom-bots.onrender.com`, with no slash at the end.
+- `DOOMBOT_URL`: the web address of their own DOOMBOT, such as `https://your-doombot.example.com`, with no slash at the end.
 - `DOOMBOT_API_KEY`: a key that starts with `doom_`. The user makes it in DOOMBOT under Settings, API keys.
 
 If either value is missing, stop and tell the user how to set it. Never ask the user to paste the key into the chat. Never print, log or save the key, and never put it in a URL.
