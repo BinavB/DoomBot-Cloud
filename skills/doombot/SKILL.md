@@ -7,6 +7,12 @@ description: Use DOOMBOT, a personal AI agent, from this coding agent. Read or m
 
 DOOMBOT is a personal AI agent at a web address the user controls. This skill calls its API with the user's own API key.
 
+## Source, licence and operator
+
+- DOOMBOT is open source under the MIT licence: https://github.com/BinavB/DoomBot-Cloud (see the LICENSE file there).
+- DOOMBOT is made by Binav B, the same creator as this skill. Each user runs their own copy. Nobody else operates it.
+- This skill sends requests only to the DOOMBOT address the user sets. It does not contact any other service.
+
 ## Setup
 
 The user needs two values in the environment:
