@@ -98,7 +98,7 @@ export function SidebarChats({ onNavigate, pages }: SidebarChatsProps) {
         onChange={(event) => search(event.target.value)}
         placeholder="Search chats"
         aria-label="Search chats"
-        className="h-9 rounded-xl border border-line bg-transparent px-3 text-sm outline-none placeholder:text-muted focus:border-doom"
+        className="h-9 rounded-xl border border-line bg-transparent px-3 text-sm outline-none placeholder:text-muted focus:border-doom max-md:order-first"
       />
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pb-1" aria-label="Chats">
         {results !== null ? (
